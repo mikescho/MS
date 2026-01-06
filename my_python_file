@@ -1,0 +1,54 @@
+import marimo
+
+__generated_with = "0.15.2"
+app = marimo.App(width="medium")
+
+
+@app.cell
+def _():
+    import marimo as mo
+    import polars as pl
+    import sklearn
+    import plotly.express as px
+    import pandas as pd
+    import numpy as np
+    return (pl,)
+
+
+@app.cell
+def _():
+    from sklearn.datasets import load_iris
+    return (load_iris,)
+
+
+@app.cell
+def _(load_iris):
+    data = load_iris()
+    return (data,)
+
+
+@app.cell
+def _(data):
+    data
+    return
+
+
+@app.cell
+def _(data, pl):
+    df = pl.DataFrame(data.data,schema=data.feature_names).with_columns(pl.Series("Target",data.target))
+    return (df,)
+
+
+@app.cell
+def _(df):
+    df
+    return
+
+
+@app.cell
+def _():
+    return
+
+
+if __name__ == "__main__":
+    app.run()
